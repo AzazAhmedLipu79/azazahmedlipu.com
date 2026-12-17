@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWFV1R5W7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWFV1R5W7G');
+</script>
+<title>Rust vs Go for a small backend: what I&#039;d pick | Azaz Ahmed Lipu</title>
+<meta name="description" content="Go or Rust for a small backend? No benchmarks, just how I choose between them.">
+<link rel="canonical" href="rust-vs-go-for-a-small-backend.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azazahmedlipu.com/articles/rust-vs-go-for-a-small-backend">
+<meta property="og:title" content="Rust vs Go for a small backend: what I&#039;d pick | Azaz Ahmed Lipu">
+<meta property="og:description" content="Go or Rust for a small backend? No benchmarks, just how I choose between them.">
+<meta property="og:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta property="og:site_name" content="Azaz Ahmed Lipu">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-17T09:20:26+00:00">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://azazahmedlipu.com/articles/rust-vs-go-for-a-small-backend">
+<meta name="twitter:title" content="Rust vs Go for a small backend: what I&#039;d pick | Azaz Ahmed Lipu">
+<meta name="twitter:description" content="Go or Rust for a small backend? No benchmarks, just how I choose between them.">
+<meta name="twitter:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta name="twitter:site" content="@AzazAhmedLipu">
+<meta name="twitter:creator" content="@AzazAhmedLipu">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Rust vs Go for a small backend: what I'd pick","description":"Go or Rust for a small backend? No benchmarks, just how I choose between them.","datePublished":"2026-12-17T09:20:26+00:00","author":{"@type":"Person","name":"Azaz Ahmed Lipu","url":"https://azazahmedlipu.com/about"},"mainEntityOfPage":"https://azazahmedlipu.com/articles/rust-vs-go-for-a-small-backend","image":"https://azazahmedlipu.com/assets/img/og-image.jpg"}</script>  <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+<body>
+  <a class="skip-link" href="rust-vs-go-for-a-small-backend.html#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page mast-row">
+      <a class="brand" href="../index.html">Azaz Ahmed Lipu</a>
+      <nav aria-label="Main">
+        <ul>
+                      <li><a href="../articles.html" class="active" aria-current="page">Articles</a></li>
+                      <li><a href="../about.html">About</a></li>
+                      <li><a href="../contact.html">Contact</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <article>
+      <header class="article-head">
+        <p class="meta"><time datetime="2026-12-17">December 17, 2026</time> &middot; 2 min read</p>
+        <h1>Rust vs Go for a small backend: what I&#039;d pick</h1>
+        <p class="standfirst">Go or Rust for a small backend? No benchmarks, just how I choose between them.</p>      </header>
+            <div class="prose-wrap">
+        <div class="prose" id="article-content"><p>I write backend code in both Go and Rust. For a small backend, an API, a database and a few background jobs, my answer is simple.</p>
+<p><strong>Start with Go. Use Rust for the one part that needs it.</strong></p>
+<h2>Why Go first</h2>
+<ul>
+<li><strong>It is quick to start.</strong> The language is small, and the standard library already has an HTTP server, JSON and database support. You have a working endpoint in minutes.</li>
+<li><strong>It compiles fast.</strong> When a change takes two seconds to test, you try more things.</li>
+<li><strong>Deploying is easy.</strong> One binary. Copy it to the server and run it.</li>
+<li><strong>Anyone can read it.</strong> If someone else has to fix your code at night, Go is easier to hand over.</li>
+</ul>
+<p>The price is that Go lets you be careless. You can forget to check an error, and the program keeps going. I wrote about handling that properly in <a href="error-handling-in-go-a-simple-guide-to-doing-it-right.html">Error Handling in Go</a>.</p>
+<h2>Why Rust sometimes</h2>
+<ul>
+<li><strong>The compiler stops whole classes of bugs.</strong> Data races, use after free and forgotten error cases don't compile.</li>
+<li><strong>No garbage collector.</strong> Speed and memory use are predictable.</li>
+<li><strong>The types describe the problem.</strong> An enum with data and a <code>match</code> that must cover every case makes a wrong state hard to write.</li>
+</ul>
+<p>The price is time. You spend a lot of it arguing with the compiler before anything runs, and big projects compile slowly.</p>
+<h2>Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Go</th>
+<th>Rust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning</td>
+<td>Easy</td>
+<td>Hard at first (ownership, lifetimes)</td>
+</tr>
+<tr>
+<td>Compile time</td>
+<td>Very fast</td>
+<td>Slow on big projects</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>You must remember to check</td>
+<td><code>Result</code> forces you to deal with it</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Garbage collected</td>
+<td>No garbage collector</td>
+</tr>
+<tr>
+<td>Handing it over</td>
+<td>Easy</td>
+<td>Needs someone who knows Rust</td>
+</tr>
+</tbody>
+</table>
+<h2>How I choose</h2>
+<p>I ask three questions.</p>
+<ol>
+<li><strong>Will this change every week?</strong> Go. Speed of change matters most.</li>
+<li><strong>Is a bug here expensive, or is this a hot path?</strong> Rust. Money, parsing untrusted input, anything that must run for years without surprises.</li>
+<li><strong>Will someone else have to take it over?</strong> Go.</li>
+</ol>
+<p>If the answers disagree, I split it. The normal API stays in Go, and the one risky piece is written in Rust. That is much cheaper than rewriting everything.</p>
+<h2>So what do I pick?</h2>
+<p>For a personal project or an early product, Go. I keep the code plain and measure before I optimize. I move to Rust only when I have a real reason, like a bottleneck I measured or something I can't afford to get wrong.</p>
+<p>Pick the language you can ship, fix and understand when it breaks at 2 a.m.</p></div>
+      </div>
+    </article>
+
+        <nav class="siblings" aria-label="More articles">
+      <a class="sibling prev" href="for-the-first-time-i-participated-in-a-10km-marathon.html"><small>Previous</small><span>For the First Time, I Participated in a 10K Marathon</span></a>          </nav>
+      </main>
+  <footer class="colophon">
+    <div class="page">
+      <form class="subscribe-form" id="newsletter-form">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="subscribe-email">Get new articles by email</label>
+        <input type="email" id="subscribe-email" placeholder="Email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="copy">&copy; 2026 Azaz Ahmed Lipu</p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

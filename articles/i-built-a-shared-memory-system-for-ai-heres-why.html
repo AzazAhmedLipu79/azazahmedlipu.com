@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWFV1R5W7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWFV1R5W7G');
+</script>
+<title>I Built a Shared Memory System for AI. Here&#039;s Why. | Azaz Ahmed Lipu</title>
+<meta name="description" content="There is high probability that a small model with good memory will beat a massive model without it. ">
+<link rel="canonical" href="i-built-a-shared-memory-system-for-ai-heres-why.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azazahmedlipu.com/articles/i-built-a-shared-memory-system-for-ai-heres-why">
+<meta property="og:title" content="I Built a Shared Memory System for AI. Here&#039;s Why. | Azaz Ahmed Lipu">
+<meta property="og:description" content="There is high probability that a small model with good memory will beat a massive model without it. ">
+<meta property="og:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta property="og:site_name" content="Azaz Ahmed Lipu">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-05-26T19:21:53+00:00">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://azazahmedlipu.com/articles/i-built-a-shared-memory-system-for-ai-heres-why">
+<meta name="twitter:title" content="I Built a Shared Memory System for AI. Here&#039;s Why. | Azaz Ahmed Lipu">
+<meta name="twitter:description" content="There is high probability that a small model with good memory will beat a massive model without it. ">
+<meta name="twitter:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta name="twitter:site" content="@AzazAhmedLipu">
+<meta name="twitter:creator" content="@AzazAhmedLipu">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Built a Shared Memory System for AI. Here's Why.","description":"There is high probability that a small model with good memory will beat a massive model without it. ","datePublished":"2026-05-26T19:21:53+00:00","author":{"@type":"Person","name":"Azaz Ahmed Lipu","url":"https://azazahmedlipu.com/about"},"mainEntityOfPage":"https://azazahmedlipu.com/articles/i-built-a-shared-memory-system-for-ai-heres-why","image":"https://azazahmedlipu.com/assets/img/og-image.jpg"}</script>  <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+<body>
+  <a class="skip-link" href="i-built-a-shared-memory-system-for-ai-heres-why.html#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page mast-row">
+      <a class="brand" href="../index.html">Azaz Ahmed Lipu</a>
+      <nav aria-label="Main">
+        <ul>
+                      <li><a href="../articles.html" class="active" aria-current="page">Articles</a></li>
+                      <li><a href="../about.html">About</a></li>
+                      <li><a href="../contact.html">Contact</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <article>
+      <header class="article-head">
+        <p class="meta"><time datetime="2026-05-26">May 26, 2026</time> &middot; 5 min read</p>
+        <h1>I Built a Shared Memory System for AI. Here&#039;s Why.</h1>
+        <p class="standfirst">There is high probability that a small model with good memory will beat a massive model without it. </p>      </header>
+            <div class="prose-wrap">
+        <div class="prose" id="article-content"><p><strong>Every AI today has amnesia.</strong></p>
+<p>AI is shifting fast. Agents are becoming the core interface. They write code, manage projects, answer questions, make decisions. But there is a fundamental problem nobody has properly solved yet.</p>
+<p>Every AI agent today forgets.</p>
+<p>Claude remembers things inside its own session. ChatGPT has its own memory. Cursor knows your codebase but nothing about your preferences from yesterday's ChatGPT conversation. Three different agents. Three different memory silos. None of them share anything.</p>
+<p>You repeat yourself constantly. They contradict each other. There is no single source of truth about you, your project, or how you work.</p>
+<p>Here is the thing. A 7 billion parameter model with proper context management will outperform a 70 billion parameter model without it. Context is the multiplier. Memory is the moat. Without it, even the smartest agent is just guessing.</p>
+<p>I have been researching this problem and built a prototype. It is called OpenMemory.</p>
+<h2>What It Does</h2>
+<p>OpenMemory is a shared memory system that sits between any AI agent and a persistent database. Think of it like DNS for AI memory. The agent does not need to know how it works. It just asks "what do you know about this user?" and gets back a ready to use context string.</p>
+<p>Three parts make it work.</p>
+<p>First, the memory store. It holds memories the way humans think about information. Each memory has a type (fact, preference, belief, task), a confidence score, an importance weight, and a status that evolves over time. Active becomes stale becomes superseded becomes archived. Nothing is ever deleted. Every change is logged forever in an immutable event log.</p>
+<p>Second, the retrieval engine. When an agent asks a question, the engine uses four signals at once to find the most relevant memories. Semantic similarity (what does this text mean). Recency (how new is this). Importance (how much does this matter). Access frequency (how often is this used). It is not just vector search. It is a composite score that feels more intelligent than mechanical.</p>
+<p>Third, the standard protocol. Any agent that speaks HTTP can use it. There is also an MCP adapter so Claude and Cursor auto discover the tools. The agent sends a query and gets back a ready to inject context string. It never needs to understand the internals.</p>
+<h2>Why Local First Matters</h2>
+<p>The default embedding model runs on your machine. No API keys. No network calls. No cost. No data leaving your computer.</p>
+<p>I used all-MiniLM-L6-v2 for the prototype. Apache 2.0 licensed. 384 dimensions. 80 megabytes. Runs on CPU. The vectors are four times smaller than OpenAI's, which means four times faster search and 75 percent less storage.</p>
+<p>If you want OpenAI, you switch one config line. But the default is open source and free.</p>
+<h2>How Retrieval Works</h2>
+<p>When an agent asks a question, this is what happens.</p>
+<p>The query gets embedded into a 384 dimension vector. PostgreSQL with pgvector runs an approximate nearest neighbor search to find the 36 most similar memories. This takes about 3 milliseconds.</p>
+<p>Those 36 candidates get scored. Each one receives a composite score based on the four signals I mentioned. The top 12 move forward. The rest are dropped.</p>
+<p>Then graph traversal kicks in. If a top ranked memory has relationships with other memories, those get pulled in too. A memory about PostgreSQL might surface a related memory about database migrations. The depth and relationship weight control how strongly these connections influence the final ranking.</p>
+<p>Everything gets assembled into a single context string. The agent puts this directly in its system prompt. It never sees the scores, the graph, or the database. Just the relevant facts.</p>
+<p>First query takes about 26 seconds. Second query, with Redis caching, takes 14 milliseconds. About 1800 times faster.</p>
+<h2>Five Background Workers</h2>
+<p>The prototype runs five background jobs continuously.</p>
+<p>One generates embeddings for new memories every 10 seconds. Another flushes access counters from Redis to PostgreSQL every minute. A third recomputes recency scores hourly using exponential decay. A fourth archives expired session memories. And a fifth decays confidence for untouched memories every 30 days, eventually marking them as stale.</p>
+<p>All of this happens without any manual work. You write memories. The system maintains them.</p>
+<h2>What Happens When Agents Disagree</h2>
+<p>This is where it gets interesting. Two agents write conflicting facts about the same thing.</p>
+<p>Claude says you prefer Go. ChatGPT says you switched to Rust.</p>
+<p>OpenMemory detects this because both memories share the same key. It applies three rules. If the new memory has an explicit source (you directly stated it), it always wins. If the new confidence is 0.2 higher than the old one, the old gets superseded. Otherwise, both stay active but the old one's confidence drops by 20 percent.</p>
+<p>The old memory is never deleted. It is marked as superseded and preserved in the event log. Full history. Full audit trail.</p>
+<h2>The Demo</h2>
+<p>The prototype includes a demo showing two simulated agents sharing one memory system.</p>
+<p>Agent A, acting like Claude, writes project knowledge. Agent B, acting like Cursor, retrieves it for coding tasks. Then Agent A contradicts itself by switching preferred languages. The system resolves the conflict automatically. The old Go preference gets superseded by the new Rust preference.</p>
+<p>The demo also shows keyword search, status lifecycle, and the cache speed difference between cold and warm queries. It optionally uses LM Studio for AI generated content.</p>
+<h2>What This Proves</h2>
+<p>Building an agent without memory is like hiring a developer who forgets everything at the end of every day. You would fire that person. Yet we accept this from AI agents.</p>
+<p>The prototype shows that the core infrastructure is not that complicated. PostgreSQL with pgvector handles the vector search. Redis handles the caching. Five async Python workers handle the maintenance. A standard REST API and MCP adapter handle the integration.</p>
+<p>The hardest parts were the contradiction resolution rules and the retrieval scoring weights. Getting four signals to work together properly took several iterations. But the result is a system where agents can share context without ever touching each other's memory internals.</p>
+<h2>Try The Prototype</h2>
+<p>Everything is open source under Apache 2.0.</p>
+<pre><code class="language-bash">git clone https://github.com/AzazAhmedLipu79/openmemory
+cd openmemory
+docker compose up -d
+docker compose exec api alembic upgrade head
+curl localhost:8000/health</code></pre>
+<p>Ten API endpoints. Four retrieval modes. Five background workers. Twelve tests. Twelve technical documents. It is a prototype, but it works end to end.</p>
+<p>The goal is to prove that shared agent memory should be a standard, not an afterthought. Every agent deserves access to the full picture.</p></div>
+      </div>
+    </article>
+
+        <nav class="siblings" aria-label="More articles">
+            <a class="sibling next" href="case-study-why-did-the-aibo-fail.html"><small>Next</small><span>Case Study: Why We Never Launched AIBO</span></a>    </nav>
+      </main>
+  <footer class="colophon">
+    <div class="page">
+      <form class="subscribe-form" id="newsletter-form">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="subscribe-email">Get new articles by email</label>
+        <input type="email" id="subscribe-email" placeholder="Email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="copy">&copy; 2026 Azaz Ahmed Lipu</p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

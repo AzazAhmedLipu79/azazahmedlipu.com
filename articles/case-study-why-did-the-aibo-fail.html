@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWFV1R5W7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWFV1R5W7G');
+</script>
+<title>Case Study: Why We Never Launched AIBO | Azaz Ahmed Lipu</title>
+<meta name="description" content="A short case study about one of my SaaS projects that never launched. I share the original idea, where my assumptions were wrong and the lessons I learned while building AIBO.">
+<link rel="canonical" href="case-study-why-did-the-aibo-fail.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azazahmedlipu.com/articles/case-study-why-did-the-aibo-fail">
+<meta property="og:title" content="Case Study: Why We Never Launched AIBO | Azaz Ahmed Lipu">
+<meta property="og:description" content="A short case study about one of my SaaS projects that never launched. I share the original idea, where my assumptions were wrong and the lessons I learned while building AIBO.">
+<meta property="og:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta property="og:site_name" content="Azaz Ahmed Lipu">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-07-12T15:39:53+00:00">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://azazahmedlipu.com/articles/case-study-why-did-the-aibo-fail">
+<meta name="twitter:title" content="Case Study: Why We Never Launched AIBO | Azaz Ahmed Lipu">
+<meta name="twitter:description" content="A short case study about one of my SaaS projects that never launched. I share the original idea, where my assumptions were wrong and the lessons I learned while building AIBO.">
+<meta name="twitter:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta name="twitter:site" content="@AzazAhmedLipu">
+<meta name="twitter:creator" content="@AzazAhmedLipu">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Case Study: Why We Never Launched AIBO","description":"A short case study about one of my SaaS projects that never launched. I share the original idea, where my assumptions were wrong and the lessons I learned while building AIBO.","datePublished":"2026-07-12T15:39:53+00:00","author":{"@type":"Person","name":"Azaz Ahmed Lipu","url":"https://azazahmedlipu.com/about"},"mainEntityOfPage":"https://azazahmedlipu.com/articles/case-study-why-did-the-aibo-fail","image":"https://azazahmedlipu.com/assets/img/og-image.jpg"}</script>  <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+<body>
+  <a class="skip-link" href="case-study-why-did-the-aibo-fail.html#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page mast-row">
+      <a class="brand" href="../index.html">Azaz Ahmed Lipu</a>
+      <nav aria-label="Main">
+        <ul>
+                      <li><a href="../articles.html" class="active" aria-current="page">Articles</a></li>
+                      <li><a href="../about.html">About</a></li>
+                      <li><a href="../contact.html">Contact</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <article>
+      <header class="article-head">
+        <p class="meta"><time datetime="2026-07-12">July 12, 2026</time> &middot; 5 min read</p>
+        <h1>Case Study: Why We Never Launched AIBO</h1>
+        <p class="standfirst">A short case study about one of my SaaS projects that never launched. I share the original idea, where my assumptions were wrong and the lessons I learned while building AIBO.</p>      </header>
+            <div class="prose-wrap">
+        <div class="prose" id="article-content"><p>I will keep this concise but specific.</p>
+<h2>AIBO Introduction</h2>
+<p>AIBO was a teacher centered academic operations platform. Our target users were university, college and coaching teachers who have to manage everything around a classroom such as attendance, schedules, study materials, notices and communication.</p>
+<p>A teacher is the center of the entire teaching workflow. If they forget something or miss an important task, the whole classroom operation gets affected.</p>
+<p>There were already many tools available.</p>
+<ul>
+<li>Google Classroom for classroom management</li>
+<li>Excel or spreadsheets for attendance and marks</li>
+<li>WhatsApp or Telegram for communication</li>
+<li>Calendar apps for schedules</li>
+</ul>
+<p>The problem was that teachers had to constantly switch between different applications. For someone handling multiple courses, classrooms and hundreds of students, this looked unnecessarily complicated.</p>
+<p>Our hypothesis was simple.</p>
+<blockquote>
+<p>What if teachers had one dedicated application where everything related to teaching existed in one place?</p>
+</blockquote>
+<p>That became AIBO.</p>
+<h2>What AIBO Was Offering</h2>
+<p>Before building, we classified what we believed were the core needs of a teacher.</p>
+<ul>
+<li>Teachers need reminders for upcoming classes and events.</li>
+<li>Teachers should be able to take attendance quickly.</li>
+<li>Teachers should be able to post notices and study materials.</li>
+<li>Teachers should always have context about previous and upcoming classes.</li>
+<li>Teachers should have visibility into classroom data if something starts going wrong.</li>
+<li>The overall experience should feel like a second brain. Open the app, take action, close it and move on without keeping everything in memory.</li>
+</ul>
+<p>Based on those assumptions, we built the platform around teacher operations.</p>
+<h4>Semester Planning</h4>
+<p>Teachers could import or manually create their semester schedule.</p>
+<p>AIBO stored information such as course code, classroom, class time and semester structure. From that information it automatically generated all future class sessions.</p>
+<p>We also built background jobs and notification queues that reminded teachers one day before and five minutes before every class based on their preferences.</p>
+<h4>Google Classroom Integration</h4>
+<p>Teachers could connect Google Classroom with each course.</p>
+<p>Without leaving AIBO they could:</p>
+<ul>
+<li>Create a classroom</li>
+<li>Retrieve classroom codes</li>
+<li>Publish announcements</li>
+<li>Share materials</li>
+</ul>
+<p>The goal was to remove the need to repeatedly open Google Classroom.</p>
+<h4>Attendance</h4>
+<p>For the MVP we intentionally kept attendance simple.</p>
+<p>Students could be added:</p>
+<ul>
+<li>Manually</li>
+<li>Through bulk import</li>
+<li>Through a shared enrollment link</li>
+</ul>
+<p>We deliberately postponed exams and result management because we wanted to validate the core idea first.</p>
+<h2>Why We Never Launched</h2>
+<p>Before releasing AIBO publicly we spent time discussing the product with teachers and observing how they currently work.</p>
+<p>The response was not what we expected.</p>
+<p>Most senior teachers had very little interest in replacing their existing workflow.</p>
+<p>They were already comfortable using paper, WhatsApp and occasionally Google Classroom.</p>
+<p>The biggest competitor was not another application.</p>
+<p>It was habit.</p>
+<p>We observed a similar pattern across multiple teachers.</p>
+<p>Even if the workflow was fragmented, they had already adapted to it. Switching to another platform did not feel valuable enough.</p>
+<p>Another important realization was about student analytics.</p>
+<p>Originally AIBO had two major pillars.</p>
+<ul>
+<li>Academic operations</li>
+<li>Reports and analytics</li>
+</ul>
+<p>Our assumption was that teachers wanted better visibility into student performance.</p>
+<p>That assumption turned out to be weak.</p>
+<p>Unlike K-12 education, university teachers generally do not continuously monitor struggling students. Unless they are officially mentoring someone, students are expected to manage their own academic progress.</p>
+<p>As a result, much of the reporting functionality had very little perceived value.</p>
+<p>The operations side was more interesting.</p>
+<p>We made schedule importing extremely simple. One of our future plans was to use AI to normalize almost any timetable automatically so teachers could simply upload a file and everything would be configured.</p>
+<p>Technically it worked.</p>
+<p>Productwise it still wasn't enough.</p>
+<p>The application solved many small inconveniences instead of one major problem.</p>
+<p>Because AIBO tried to handle everything, several teachers perceived it as a large system instead of a lightweight productivity tool.</p>
+<h2>Assumptions vs Reality</h2>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teachers want everything in one application</td>
+<td>Weak evidence</td>
+</tr>
+<tr>
+<td>Teachers struggle with day-to-day operations</td>
+<td>Mixed</td>
+</tr>
+<tr>
+<td>Teachers write lecture summaries</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Teachers actively monitor weak students</td>
+<td>False</td>
+</tr>
+<tr>
+<td>Attendance is a major pain point</td>
+<td>Unclear</td>
+</tr>
+<tr>
+<td>Google Classroom integration is a strong differentiator</td>
+<td>Helpful but not enough to drive adoption</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Learnings</h2>
+<p>The biggest lesson was that <strong>building a platform is not the same as building a product.</strong></p>
+<p>Looking back, I realized I had built the infrastructure before validating whether the core value proposition was compelling enough.</p>
+<p>Some of the most important lessons were:</p>
+<ul>
+<li>University teachers behave very differently from K-12 teachers.</li>
+<li>Habit can be a stronger competitor than software.</li>
+<li>Convenience alone is rarely enough to change user behavior.</li>
+<li>A platform without a strong entry point is difficult to adopt.</li>
+<li>Building infrastructure before validating the wedge is risky.</li>
+</ul>
+<p>I still believe the engineering work has value.</p>
+<p>The architecture, integrations and workflow engine can support future ideas.</p>
+<p>What changed was not my confidence in the technology.</p>
+<p>It was my confidence in the original hypothesis.</p>
+<h2>Product Showcase</h2>
+<p>Although AIBO never launched publicly, the MVP and core infrastructure were fully implemented.</p>
+<p>Some screenshots from the application:</p>
+<p>The Books inspired me: 
+<img src="../uploads/2026/07/a7a8924bc8ce72db7d2f011e0b155e05.png" alt="" />
+A complete setup account looks like:
+<img src="../uploads/2026/07/c954460d6a3d72aa024fe2e1e18e2d0e.png" alt="" />
+Precomputation of class sessions:
+<img src="../uploads/2026/07/226af0c1a4e32928cceaca82518f3b36.png" alt="" />
+Notifications:
+<img src="../uploads/2026/07/6c2b962305d01c2a2ef66751bcc4e7a6.png" alt="" />
+Single Course:
+<img src="../uploads/2026/07/033bec3da145be09cf815b6162771ce8.png" alt="" />
+Classroom creation in Google classroom:
+<img src="../uploads/2026/07/df424271f1b976003f067e59032ce8d8.png" alt="" />
+Attendance Report:
+<img src="../uploads/2026/07/22f5e4dbb9b2878f1afbcb5df598e8c4.png" alt="" />
+Posting material or notice or update:
+<img src="../uploads/2026/07/25536cfccb2cfb37d7d93103c5540169.png" alt="" />
+Customize Settings:
+<img src="../uploads/2026/07/059a8cf01227c0616e7de2c51b356071.png" alt="" />
+Creating Student enroll link:
+<img src="../uploads/2026/07/27b43202bdc8fa2811ef78c6570dc942.png" alt="" /></p></div>
+      </div>
+    </article>
+
+        <nav class="siblings" aria-label="More articles">
+      <a class="sibling prev" href="i-built-a-shared-memory-system-for-ai-heres-why.html"><small>Previous</small><span>I Built a Shared Memory System for AI. Here&#039;s Why.</span></a>      <a class="sibling next" href="error-handling-in-go-a-simple-guide-to-doing-it-right.html"><small>Next</small><span>Error Handling in Go: A Simple Guide to Doing It Right</span></a>    </nav>
+      </main>
+  <footer class="colophon">
+    <div class="page">
+      <form class="subscribe-form" id="newsletter-form">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="subscribe-email">Get new articles by email</label>
+        <input type="email" id="subscribe-email" placeholder="Email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="copy">&copy; 2026 Azaz Ahmed Lipu</p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWFV1R5W7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWFV1R5W7G');
+</script>
+<title>Error Handling in Go: A Simple Guide to Doing It Right | Azaz Ahmed Lipu</title>
+<meta name="description" content="A practical guide to error handling in Go. Learn how Go treats errors as values and how to use errors.New, fmt.Errorf, errors.Is and errors.As. We also cover error wrapping, custom errors, logging, panic and error handling across different application layers.">
+<link rel="canonical" href="error-handling-in-go-a-simple-guide-to-doing-it-right.html">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://azazahmedlipu.com/articles/error-handling-in-go-a-simple-guide-to-doing-it-right">
+<meta property="og:title" content="Error Handling in Go: A Simple Guide to Doing It Right | Azaz Ahmed Lipu">
+<meta property="og:description" content="A practical guide to error handling in Go. Learn how Go treats errors as values and how to use errors.New, fmt.Errorf, errors.Is and errors.As. We also cover error wrapping, custom errors, logging, panic and error handling across different application layers.">
+<meta property="og:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta property="og:site_name" content="Azaz Ahmed Lipu">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-08-15T16:20:30+00:00">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://azazahmedlipu.com/articles/error-handling-in-go-a-simple-guide-to-doing-it-right">
+<meta name="twitter:title" content="Error Handling in Go: A Simple Guide to Doing It Right | Azaz Ahmed Lipu">
+<meta name="twitter:description" content="A practical guide to error handling in Go. Learn how Go treats errors as values and how to use errors.New, fmt.Errorf, errors.Is and errors.As. We also cover error wrapping, custom errors, logging, panic and error handling across different application layers.">
+<meta name="twitter:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta name="twitter:site" content="@AzazAhmedLipu">
+<meta name="twitter:creator" content="@AzazAhmedLipu">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Error Handling in Go: A Simple Guide to Doing It Right","description":"A practical guide to error handling in Go. Learn how Go treats errors as values and how to use errors.New, fmt.Errorf, errors.Is and errors.As. We also cover error wrapping, custom errors, logging, panic and error handling across different application layers.","datePublished":"2026-08-15T16:20:30+00:00","author":{"@type":"Person","name":"Azaz Ahmed Lipu","url":"https://azazahmedlipu.com/about"},"mainEntityOfPage":"https://azazahmedlipu.com/articles/error-handling-in-go-a-simple-guide-to-doing-it-right","image":"https://azazahmedlipu.com/assets/img/og-image.jpg"}</script>  <link rel="stylesheet" href="../assets/css/style.css">
+  </head>
+<body>
+  <a class="skip-link" href="error-handling-in-go-a-simple-guide-to-doing-it-right.html#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page mast-row">
+      <a class="brand" href="../index.html">Azaz Ahmed Lipu</a>
+      <nav aria-label="Main">
+        <ul>
+                      <li><a href="../articles.html" class="active" aria-current="page">Articles</a></li>
+                      <li><a href="../about.html">About</a></li>
+                      <li><a href="../contact.html">Contact</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <article>
+      <header class="article-head">
+        <p class="meta"><time datetime="2026-08-15">August 15, 2026</time> &middot; 12 min read</p>
+        <h1>Error Handling in Go: A Simple Guide to Doing It Right</h1>
+        <p class="standfirst">A practical guide to error handling in Go. Learn how Go treats errors as values and how to use errors.New, fmt.Errorf, errors.Is and errors.As. We also cover error wrapping, custom errors, logging, panic and error handling across different application layers.</p>      </header>
+            <div class="prose-wrap">
+        <div class="prose" id="article-content"><p>Error handling is one of those things that looks very simple when you start learning Go.</p>
+<p>You call a function.</p>
+<p>You get a result and an error.</p>
+<p>Then you write:</p>
+<pre><code class="language-go">result, err := doSomething()
+
+if err != nil {
+    return err
+}</code></pre>
+<p>That is basically how Go handles errors.</p>
+<p>There is no <code>try-catch</code> like Java or Python. There is no need to throw an exception and wait for something else to catch it.</p>
+<p>Go treats errors as values. You receive the error from a function and decide what to do with it.</p>
+<p>This looks simple but there is more to good error handling than just writing <code>if err != nil</code>.</p>
+<p>In a real application you need to know when to create an error, when to return it, when to add context and when to actually handle it.</p>
+<p>This article covers those parts in a practical way.</p>
+<h2>What is an error in Go?</h2>
+<p>In Go the <code>error</code> type is an interface.</p>
+<p>It looks like this:</p>
+<pre><code class="language-go">type error interface {
+    Error() string
+}</code></pre>
+<p>Any type that implements the <code>Error()</code> method can be used as an error.</p>
+<p>For example:</p>
+<pre><code class="language-go">type MyError struct {
+    Message string
+}
+
+func (e MyError) Error() string {
+    return e.Message
+}</code></pre>
+<p>Now <code>MyError</code> can be returned as an <code>error</code>.</p>
+<p>But most of the time you do not need to create your own error type.</p>
+<p>For simple errors you can use <code>errors.New()</code>.</p>
+<pre><code class="language-go">import "errors"
+
+err := errors.New("something went wrong")</code></pre>
+<p>You can then return it from a function:</p>
+<pre><code class="language-go">func divide(a int, b int) (int, error) {
+    if b == 0 {
+        return 0, errors.New("cannot divide by zero")
+    }
+
+    return a / b, nil
+}</code></pre>
+<p>When everything works we return <code>nil</code> as the error.</p>
+<p>When something goes wrong we return an actual error.</p>
+<p>That is the basic idea behind error handling in Go.</p>
+<h2>Why does Go use errors instead of exceptions?</h2>
+<p>If you come from languages like Java, Python or JavaScript you might find Go's approach a little strange at first.</p>
+<p>In many languages you might write something like:</p>
+<pre><code class="language-text">try:
+    do something
+catch:
+    handle the error</code></pre>
+<p>Go does not work this way for normal errors.</p>
+<p>Instead you write:</p>
+<pre><code class="language-go">result, err := doSomething()
+
+if err != nil {
+    return err
+}</code></pre>
+<p>The error is part of the function's return value.</p>
+<p>This makes the error path visible.</p>
+<p>You can look at a function and immediately see that it can return an error:</p>
+<pre><code class="language-go">func getUser(id int) (*User, error)</code></pre>
+<p>The second return value tells us that the function can fail.</p>
+<p>This explicit style can sometimes make Go code look repetitive.</p>
+<p>But there is also a benefit.</p>
+<p>You are less likely to forget that an operation can fail because the error is directly in front of you.</p>
+<p>The Go documentation also describes explicit error checking as an important part of the language's design.</p>
+<h2>The most common pattern</h2>
+<p>You will see this pattern everywhere in Go:</p>
+<pre><code class="language-go">user, err := getUser(10)
+
+if err != nil {
+    return err
+}
+
+fmt.Println(user)</code></pre>
+<p>The important thing is not the syntax.</p>
+<p>The important thing is that we check the error immediately.</p>
+<p>For example:</p>
+<pre><code class="language-go">file, err := os.Open("config.json")
+
+if err != nil {
+    return err
+}
+
+defer file.Close()</code></pre>
+<p>If opening the file fails we stop there.</p>
+<p>We do not continue using <code>file</code>.</p>
+<p>This makes the control flow easy to follow.</p>
+<h2><code>errors.New()</code> for simple errors</h2>
+<p>When you need a simple error you can use <code>errors.New()</code>.</p>
+<pre><code class="language-go">var ErrInvalidAge = errors.New("invalid age")</code></pre>
+<p>Then:</p>
+<pre><code class="language-go">func validateAge(age int) error {
+    if age &lt; 18 {
+        return ErrInvalidAge
+    }
+
+    return nil
+}</code></pre>
+<p>This works well when the error has a specific meaning and you want other parts of the application to recognize it.</p>
+<p>For example:</p>
+<pre><code class="language-go">if err := validateAge(15); err != nil {
+    return err
+}</code></pre>
+<p>But there is another important tool when you need to add more information.</p>
+<h2>Adding context with <code>fmt.Errorf</code></h2>
+<p>Imagine you are reading a user from a database.</p>
+<p>You get an error:</p>
+<pre><code class="language-go">user, err := repo.FindByID(id)
+
+if err != nil {
+    return err
+}</code></pre>
+<p>The problem is that the error might not tell you where the failure happened.</p>
+<p>Was it the repository?</p>
+<p>Was it the user query?</p>
+<p>Was it the database connection?</p>
+<p>We can add context:</p>
+<pre><code class="language-go">user, err := repo.FindByID(id)
+
+if err != nil {
+    return fmt.Errorf("failed to find user: %w", err)
+}</code></pre>
+<p>Now the error contains useful information.</p>
+<p>The <code>%w</code> is important here.</p>
+<p>It does not just format the error as text. It wraps the original error so the original error can still be inspected later.</p>
+<p>You can add more context as the error moves through different layers.</p>
+<p>For example:</p>
+<pre><code class="language-go">err := repo.FindUser(id)
+
+if err != nil {
+    return fmt.Errorf("get user from repository: %w", err)
+}</code></pre>
+<p>Then another layer:</p>
+<pre><code class="language-go">err := service.GetUser(id)
+
+if err != nil {
+    return fmt.Errorf("get user from service: %w", err)
+}</code></pre>
+<p>The final error might look like:</p>
+<pre><code class="language-text">get user from service: get user from repository: database connection failed</code></pre>
+<p>Now you know much more about what happened.</p>
+<h2>Why <code>%w</code> matters</h2>
+<p>There is an important difference between these two:</p>
+<pre><code class="language-go">fmt.Errorf("failed to get user: %v", err)</code></pre>
+<p>and:</p>
+<pre><code class="language-go">fmt.Errorf("failed to get user: %w", err)</code></pre>
+<p><code>%v</code> formats the error as text.</p>
+<p><code>%w</code> wraps the error.</p>
+<p>If you need to inspect the original error later you normally want <code>%w</code>.</p>
+<p>For example:</p>
+<pre><code class="language-go">if errors.Is(err, ErrUserNotFound) {
+    // handle user not found
+}</code></pre>
+<p>This can still work even when the error has been wrapped.</p>
+<p>That is one of the most useful parts of Go's modern error handling.</p>
+<h2><code>errors.Is</code></h2>
+<p>Sometimes you do not care about the exact error type.</p>
+<p>You only care whether the error represents a specific condition.</p>
+<p>For example:</p>
+<pre><code class="language-go">var ErrUserNotFound = errors.New("user not found")</code></pre>
+<p>A repository might return:</p>
+<pre><code class="language-go">return fmt.Errorf("find user %d: %w", id, ErrUserNotFound)</code></pre>
+<p>Later you can check it:</p>
+<pre><code class="language-go">if errors.Is(err, ErrUserNotFound) {
+    return http.StatusNotFound
+}</code></pre>
+<p>This is much better than checking the error message:</p>
+<pre><code class="language-go">if err.Error() == "user not found" {
+    // ...
+}</code></pre>
+<p>Do not build application logic around error strings.</p>
+<p>Messages are for humans.</p>
+<p><code>errors.Is</code> gives you a proper way to check whether an error represents a known condition.</p>
+<h2><code>errors.As</code></h2>
+<p>Sometimes you need more than a specific error value.</p>
+<p>You might need a specific error type that contains additional information.</p>
+<p>For example:</p>
+<pre><code class="language-go">type ValidationError struct {
+    Field string
+    Reason string
+}
+
+func (e *ValidationError) Error() string {
+    return e.Field + ": " + e.Reason
+}</code></pre>
+<p>You can return it:</p>
+<pre><code class="language-go">return &amp;ValidationError{
+    Field:  "email",
+    Reason: "invalid email address",
+}</code></pre>
+<p>Then another layer can inspect the error:</p>
+<pre><code class="language-go">var validationErr *ValidationError
+
+if errors.As(err, &amp;validationErr) {
+    fmt.Println(validationErr.Field)
+}</code></pre>
+<p>This is where custom error types become useful.</p>
+<p>The error is not only a message anymore.</p>
+<p>It carries structured information that another part of the application can use.</p>
+<h2>When should you create a custom error?</h2>
+<p>You do not need a custom error type for every error.</p>
+<p>For something simple:</p>
+<pre><code class="language-go">errors.New("invalid input")</code></pre>
+<p>is perfectly fine.</p>
+<p>A custom error becomes useful when the caller needs additional information.</p>
+<p>For example:</p>
+<pre><code class="language-go">type APIError struct {
+    Code    int
+    Message string
+}</code></pre>
+<p>Or:</p>
+<pre><code class="language-go">type ValidationError struct {
+    Field string
+    Reason string
+}</code></pre>
+<p>The important question is not:</p>
+<blockquote>
+<p>Can I create a custom error?</p>
+</blockquote>
+<p>You obviously can.</p>
+<p>The better question is:</p>
+<blockquote>
+<p>Does the caller need structured information from this error?</p>
+</blockquote>
+<p>If the answer is no then a simple error is usually enough.</p>
+<h2>Do not compare error strings</h2>
+<p>This is one of the common mistakes I see in Go code:</p>
+<pre><code class="language-go">if err.Error() == "user not found" {
+    // ...
+}</code></pre>
+<p>It works until someone changes the message.</p>
+<p>Maybe tomorrow the message becomes:</p>
+<pre><code class="language-text">user with the given ID was not found</code></pre>
+<p>Now the logic breaks.</p>
+<p>Error messages should not normally be used as identifiers.</p>
+<p>Instead define a known error:</p>
+<pre><code class="language-go">var ErrUserNotFound = errors.New("user not found")</code></pre>
+<p>Then check it:</p>
+<pre><code class="language-go">if errors.Is(err, ErrUserNotFound) {
+    // ...
+}</code></pre>
+<p>This separates the error's meaning from its message.</p>
+<h2>Error handling across layers</h2>
+<p>This becomes especially important in backend applications.</p>
+<p>Imagine a simple application with three layers:</p>
+<pre><code class="language-text">HTTP Handler
+     ↓
+Service
+     ↓
+Repository
+     ↓
+Database</code></pre>
+<p>The repository talks to the database.</p>
+<p>The service contains business logic.</p>
+<p>The handler deals with HTTP.</p>
+<p>Suppose the database returns an error.</p>
+<p>The repository should usually add useful context and return it.</p>
+<pre><code class="language-go">func (r *UserRepository) FindByID(id int) (*User, error) {
+    user, err := queryDatabase(id)
+
+    if err != nil {
+        return nil, fmt.Errorf("find user by id %d: %w", id, err)
+    }
+
+    return user, nil
+}</code></pre>
+<p>The service can add its own context if needed:</p>
+<pre><code class="language-go">func (s *UserService) GetUser(id int) (*User, error) {
+    user, err := s.repo.FindByID(id)
+
+    if err != nil {
+        return nil, fmt.Errorf("get user: %w", err)
+    }
+
+    return user, nil
+}</code></pre>
+<p>The handler can then decide how that error should be presented to the client.</p>
+<pre><code class="language-go">user, err := service.GetUser(id)
+
+if err != nil {
+    if errors.Is(err, ErrUserNotFound) {
+        http.Error(w, "user not found", http.StatusNotFound)
+        return
+    }
+
+    http.Error(w, "internal server error", http.StatusInternalServerError)
+    return
+}</code></pre>
+<p>This separation is important.</p>
+<p>The database should not decide what HTTP response the user receives.</p>
+<p>The HTTP handler should not need to know how the database works.</p>
+<p>Each layer should handle the part of the error that belongs to it.</p>
+<h2>Do not expose internal errors to users</h2>
+<p>Consider this error:</p>
+<pre><code class="language-text">failed to create user: insert user: pq: duplicate key value violates unique constraint users_email_key</code></pre>
+<p>This might be useful for a developer.</p>
+<p>It is not necessarily a good response for an API user.</p>
+<p>A client might only need:</p>
+<pre><code class="language-json">{
+    "error": "email already exists"
+}</code></pre>
+<p>Internally you can keep the original error for logging.</p>
+<p>Externally you return a safe message.</p>
+<p>This gives us two different goals:</p>
+<p><strong>Developer information</strong></p>
+<pre><code class="language-text">create user: insert user: duplicate key value violates unique constraint</code></pre>
+<p><strong>User information</strong></p>
+<pre><code class="language-text">email already exists</code></pre>
+<p>Good error handling should consider both.</p>
+<p>The official Go blog also demonstrates this idea by separating the internal error from the message shown to the user.</p>
+<h2>Logging errors</h2>
+<p>Another common mistake is logging the same error at every layer.</p>
+<p>Imagine this:</p>
+<pre><code class="language-go">if err != nil {
+    log.Println(err)
+    return err
+}</code></pre>
+<p>Then the service logs it again.</p>
+<p>Then the handler logs it again.</p>
+<p>Now one failure creates three log entries.</p>
+<p>That makes production debugging harder.</p>
+<p>A better approach is to decide where an error should be logged.</p>
+<p>Often the boundary of the application is a good place.</p>
+<p>For example:</p>
+<pre><code class="language-go">user, err := service.GetUser(id)
+
+if err != nil {
+    logger.Error("failed to get user", "error", err)
+    http.Error(w, "internal server error", http.StatusInternalServerError)
+    return
+}</code></pre>
+<p>Lower layers can add context and return the error without necessarily logging it.</p>
+<p>The exact approach depends on the application but the main idea is simple:</p>
+<p><strong>Do not log an error just because you received it.</strong></p>
+<p>Log it where you can actually do something useful with that information.</p>
+<h2>What about <code>panic</code>?</h2>
+<p>Go has <code>panic</code> but it is not a replacement for normal error handling.</p>
+<p>This is usually not what you want:</p>
+<pre><code class="language-go">func getUser(id int) *User {
+    user, err := findUser(id)
+
+    if err != nil {
+        panic(err)
+    }
+
+    return user
+}</code></pre>
+<p>If a user does not exist then that is usually an expected application condition.</p>
+<p>It should probably be an error.</p>
+<pre><code class="language-go">func getUser(id int) (*User, error) {
+    user, err := findUser(id)
+
+    if err != nil {
+        return nil, err
+    }
+
+    return user, nil
+}</code></pre>
+<p><code>panic</code> is more appropriate for situations where the program cannot safely continue or where there is a programming error.</p>
+<p>You can use <code>recover</code> to recover from a panic but it should generally be used at a suitable application boundary rather than as a replacement for normal error handling. The official Go material discusses using recovery as part of HTTP-level error handling.</p>
+<h2>One more important thing: not every error should be handled immediately</h2>
+<p>There is a difference between <strong>checking an error</strong> and <strong>handling an error</strong>.</p>
+<p>You should check errors when they are returned.</p>
+<p>But you do not always need to solve the problem at that exact line.</p>
+<p>For example:</p>
+<pre><code class="language-go">user, err := repo.FindByID(id)
+
+if err != nil {
+    return nil, fmt.Errorf("find user: %w", err)
+}</code></pre>
+<p>The repository does not know what the API should return.</p>
+<p>It just adds context and passes the error upward.</p>
+<p>The handler can then decide:</p>
+<pre><code class="language-go">if errors.Is(err, ErrUserNotFound) {
+    // 404
+}</code></pre>
+<p>Or:</p>
+<pre><code class="language-go">// 500</code></pre>
+<p>This is an important distinction.</p>
+<p><strong>Check the error where it happens. Handle it where you have enough information to make the right decision.</strong></p>
+<h2>A practical example</h2>
+<p>Here is a small example that brings the ideas together:</p>
+<pre><code class="language-go">var ErrUserNotFound = errors.New("user not found")
+
+type UserRepository struct{}
+
+func (r *UserRepository) FindByID(id int) (*User, error) {
+    user, err := findFromDatabase(id)
+
+    if err != nil {
+        if errors.Is(err, sql.ErrNoRows) {
+            return nil, ErrUserNotFound
+        }
+
+        return nil, fmt.Errorf("find user by id %d: %w", id, err)
+    }
+
+    return user, nil
+}</code></pre>
+<p>The service can add context:</p>
+<pre><code class="language-go">func (s *UserService) GetUser(id int) (*User, error) {
+    user, err := s.repo.FindByID(id)
+
+    if err != nil {
+        return nil, fmt.Errorf("get user: %w", err)
+    }
+
+    return user, nil
+}</code></pre>
+<p>The HTTP handler can make the final decision:</p>
+<pre><code class="language-go">user, err := service.GetUser(id)
+
+if err != nil {
+    if errors.Is(err, ErrUserNotFound) {
+        http.Error(w, "user not found", http.StatusNotFound)
+        return
+    }
+
+    logger.Error("failed to get user", "error", err)
+
+    http.Error(
+        w,
+        "internal server error",
+        http.StatusInternalServerError,
+    )
+
+    return
+}</code></pre>
+<p>Notice what happened here.</p>
+<p>The repository understood the database error.</p>
+<p>The service added application context.</p>
+<p>The handler understood HTTP.</p>
+<p>The original error was preserved throughout the process.</p>
+<p>That is what good error handling looks like in a layered Go application.</p>
+<h2>Common mistakes</h2>
+<p>Here are some mistakes worth avoiding.</p>
+<h3>Ignoring errors</h3>
+<pre><code class="language-go">result, _ := doSomething()</code></pre>
+<p>Sometimes ignoring an error is intentional.</p>
+<p>But doing it without a good reason is risky.</p>
+<p>If the error matters then handle it.</p>
+<h3>Returning vague errors</h3>
+<pre><code class="language-go">return errors.New("failed")</code></pre>
+<p>This does not tell us much.</p>
+<p>Prefer:</p>
+<pre><code class="language-go">return fmt.Errorf("failed to load user profile: %w", err)</code></pre>
+<p>Context matters.</p>
+<h3>Comparing error strings</h3>
+<p>Avoid:</p>
+<pre><code class="language-go">if err.Error() == "user not found" {
+}</code></pre>
+<p>Use <code>errors.Is</code> when you have a known error.</p>
+<h3>Wrapping without <code>%w</code></h3>
+<p>If you want to preserve the original error use:</p>
+<pre><code class="language-go">fmt.Errorf("operation failed: %w", err)</code></pre>
+<p>Not:</p>
+<pre><code class="language-go">fmt.Errorf("operation failed: %v", err)</code></pre>
+<h3>Using <code>panic</code> for normal failures</h3>
+<p>A missing user is not usually a reason to crash the program.</p>
+<p>Return an error.</p>
+<h3>Logging everywhere</h3>
+<p>Do not automatically log an error at every layer.</p>
+<p>Add context as the error moves up and log it where it is actually useful.</p>
+<h2>A simple mental model</h2>
+<p>When I think about Go error handling I keep it simple:</p>
+<pre><code class="language-text">Something can fail
+        ↓
+Return an error
+        ↓
+Check the error
+        ↓
+Add useful context
+        ↓
+Preserve the original error
+        ↓
+Pass it upward if needed
+        ↓
+Handle it at the right layer</code></pre>
+<p>That is most of what you need.</p>
+<p>You do not need a complicated error framework for every Go project.</p>
+<p>Start with the standard library.</p>
+<p>Use <code>errors.New</code> for simple errors.</p>
+<p>Use <code>fmt.Errorf</code> with <code>%w</code> when you need context.</p>
+<p>Use <code>errors.Is</code> when you need to identify a known error.</p>
+<p>Use <code>errors.As</code> when you need a specific error type.</p>
+<p>Create custom errors when you actually need structured information.</p>
+<p>Use <code>panic</code> for situations that should not be handled as normal application errors.</p>
+<h2>Final thoughts</h2>
+<p>Go's error handling can look repetitive when you first see it.</p>
+<p>You will write a lot of:</p>
+<pre><code class="language-go">if err != nil {
+    return err
+}</code></pre>
+<p>But that repetition is also part of what makes Go code predictable.</p>
+<p>The error path is visible.</p>
+<p>You know which operations can fail.</p>
+<p>You know where the error is being passed.</p>
+<p>You can add context without losing the original error.</p>
+<p>You can decide where the error should finally be handled.</p>
+<p>The important part is not just checking <code>err != nil</code>.</p>
+<p>Good Go error handling is about giving errors enough context while keeping them useful to the next layer.</p>
+<p>Keep errors explicit.</p>
+<p>Keep their meaning clear.</p>
+<p>Preserve the original error when wrapping.</p>
+<p>Handle errors at the layer that has enough information to make the right decision.</p>
+<p>That is usually enough to build error handling that is simple and reliable.</p></div>
+      </div>
+    </article>
+
+        <nav class="siblings" aria-label="More articles">
+      <a class="sibling prev" href="case-study-why-did-the-aibo-fail.html"><small>Previous</small><span>Case Study: Why We Never Launched AIBO</span></a>      <a class="sibling next" href="what-if-i-start-a-magazine.html"><small>Next</small><span>What if i start a magazine</span></a>    </nav>
+      </main>
+  <footer class="colophon">
+    <div class="page">
+      <form class="subscribe-form" id="newsletter-form">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="subscribe-email">Get new articles by email</label>
+        <input type="email" id="subscribe-email" placeholder="Email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="copy">&copy; 2026 Azaz Ahmed Lipu</p>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

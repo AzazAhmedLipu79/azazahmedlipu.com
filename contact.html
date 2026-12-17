@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SWFV1R5W7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SWFV1R5W7G');
+</script>
+<title>Contact | Azaz Ahmed Lipu</title>
+<meta name="description" content="Get in touch with Azaz Ahmed Lipu for collaborations or inquiries.">
+<link rel="canonical" href="contact.html">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azazahmedlipu.com/contact">
+<meta property="og:title" content="Contact | Azaz Ahmed Lipu">
+<meta property="og:description" content="Get in touch with Azaz Ahmed Lipu for collaborations or inquiries.">
+<meta property="og:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta property="og:site_name" content="Azaz Ahmed Lipu">
+<meta property="og:locale" content="en_US">
+
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://azazahmedlipu.com/contact">
+<meta name="twitter:title" content="Contact | Azaz Ahmed Lipu">
+<meta name="twitter:description" content="Get in touch with Azaz Ahmed Lipu for collaborations or inquiries.">
+<meta name="twitter:image" content="https://azazahmedlipu.com/assets/img/og-image.jpg">
+<meta name="twitter:site" content="@AzazAhmedLipu">
+<meta name="twitter:creator" content="@AzazAhmedLipu">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://www.google.com/recaptcha/api.js?render=6LcMfoosAAAAADOn3eyPWUgPBjI110wqM4OuypJi"></script></head>
+<body>
+  <a class="skip-link" href="contact.html#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page mast-row">
+      <a class="brand" href="index.html">Azaz Ahmed Lipu</a>
+      <nav aria-label="Main">
+        <ul>
+                      <li><a href="articles.html">Articles</a></li>
+                      <li><a href="about.html">About</a></li>
+                      <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+                  </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page">
+    <h1 class="title">Contact</h1>
+    <form id="contact-form" class="form" novalidate>
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
+      <button type="submit" class="btn">Send</button>
+      <div id="contact-response" class="form-feedback" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+  <footer class="colophon">
+    <div class="page">
+      <form class="subscribe-form" id="newsletter-form">
+      <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="subscribe-email">Get new articles by email</label>
+        <input type="email" id="subscribe-email" placeholder="Email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="copy">&copy; 2026 Azaz Ahmed Lipu</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const responseDiv = document.getElementById('contact-response');
+      responseDiv.textContent = 'Sending...';
+
+      const siteKey = '6LcMfoosAAAAADOn3eyPWUgPBjI110wqM4OuypJi';
+
+      const submitForm = (token = '') => {
+        const formData = new FormData(document.getElementById('contact-form'));
+        if (token) formData.append('recaptcha_token', token);
+
+        fetch('/api/contact.php', {
+          method: 'POST',
+          body: formData
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              responseDiv.className = 'form-feedback ok';
+              responseDiv.textContent = 'Message sent successfully!';
+              document.getElementById('contact-form').reset();
+            } else {
+              responseDiv.className = 'form-feedback err';
+              responseDiv.textContent = 'Error: ' + data.message;
+            }
+          })
+          .catch(err => {
+            responseDiv.className = 'form-feedback err';
+            responseDiv.textContent = 'Connection error. Please try again later.';
+          });
+      };
+
+      if (siteKey && typeof grecaptcha !== 'undefined') {
+        grecaptcha.ready(function () {
+          grecaptcha.execute(siteKey, { action: 'contact' }).then(submitForm);
+        });
+      } else {
+        // Fallback for missing/disabled reCAPTCHA
+        submitForm();
+      }
+    });
+  </script></body>
+</html>
